@@ -12,7 +12,7 @@ A \link[ggseg.formats:ggseg_atlas]{ggseg.formats::ggseg_atlas} object (cortical)
 \description{
 Cortical parcellation with 32 regions per hemisphere based on
 the Desikan-Killiany-Tourville labeling protocol. Contains both
-2D polygon geometry for \code{\link[ggseg:ggbrain]{ggseg::geom_brain()}} and 3D vertex
+2D polygon geometry for \code{\link[ggseg:geom_brain]{ggseg::geom_brain()}} and 3D vertex
 indices for \code{\link[ggseg3d:ggseg3d]{ggseg3d::ggseg3d()}}.
 }
 \examples{
@@ -26,24 +26,24 @@ images and a consistent human cortical labeling protocol.
 \doi{10.3389/fnins.2012.00171}
 }
 \seealso{
-Other ggseg_atlases: 
-\code{\link{brainstem}()},
-\code{\link{destrieux}()},
-\code{\link{hcpa}()},
-\code{\link{hippoamyg}()},
-\code{\link{hypothalamus}()},
-\code{\link{thalamus}()}
+Other ggseg_atlases:
+\code{\link[=brainstem]{brainstem()}},
+\code{\link[=destrieux]{destrieux()}},
+\code{\link[=hcpa]{hcpa()}},
+\code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hypothalamus]{hypothalamus()}},
+\code{\link[=thalamus]{thalamus()}}
 
-Other cortical_atlases: 
-\code{\link{destrieux}()}
+Other cortical_atlases:
+\code{\link[=destrieux]{destrieux()}}
 
-Other freesurfer_atlases: 
-\code{\link{brainstem}()},
-\code{\link{destrieux}()},
-\code{\link{hcpa}()},
-\code{\link{hippoamyg}()},
-\code{\link{hypothalamus}()},
-\code{\link{thalamus}()}
+Other freesurfer_atlases:
+\code{\link[=brainstem]{brainstem()}},
+\code{\link[=destrieux]{destrieux()}},
+\code{\link[=hcpa]{hcpa()}},
+\code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hypothalamus]{hypothalamus()}},
+\code{\link[=thalamus]{thalamus()}}
 }
 \concept{cortical_atlases}
 \concept{freesurfer_atlases}

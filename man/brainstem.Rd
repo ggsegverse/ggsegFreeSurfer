@@ -28,27 +28,27 @@ brainstem structures in MRI." \emph{NeuroImage}, 113:184-195.
 \doi{10.1016/j.neuroimage.2015.02.065}
 }
 \seealso{
-Other ggseg_atlases: 
-\code{\link{destrieux}()},
-\code{\link{dkt}()},
-\code{\link{hcpa}()},
-\code{\link{hippoamyg}()},
-\code{\link{hypothalamus}()},
-\code{\link{thalamus}()}
+Other ggseg_atlases:
+\code{\link[=destrieux]{destrieux()}},
+\code{\link[=dkt]{dkt()}},
+\code{\link[=hcpa]{hcpa()}},
+\code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hypothalamus]{hypothalamus()}},
+\code{\link[=thalamus]{thalamus()}}
 
-Other subcortical_atlases: 
-\code{\link{hcpa}()},
-\code{\link{hippoamyg}()},
-\code{\link{hypothalamus}()},
-\code{\link{thalamus}()}
+Other subcortical_atlases:
+\code{\link[=hcpa]{hcpa()}},
+\code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hypothalamus]{hypothalamus()}},
+\code{\link[=thalamus]{thalamus()}}
 
-Other freesurfer_atlases: 
-\code{\link{destrieux}()},
-\code{\link{dkt}()},
-\code{\link{hcpa}()},
-\code{\link{hippoamyg}()},
-\code{\link{hypothalamus}()},
-\code{\link{thalamus}()}
+Other freesurfer_atlases:
+\code{\link[=destrieux]{destrieux()}},
+\code{\link[=dkt]{dkt()}},
+\code{\link[=hcpa]{hcpa()}},
+\code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hypothalamus]{hypothalamus()}},
+\code{\link[=thalamus]{thalamus()}}
 }
 \concept{freesurfer_atlases}
 \concept{ggseg_atlases}
