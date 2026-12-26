@@ -61,7 +61,7 @@ hypothalamus()
 #> Type: subcortical
 #> Regions: 5
 #> Hemispheres: left, right
-#> Views: axial_1, axial_2, coronal_1, coronal_2
+#> Views: axial_1, coronal_3
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
@@ -77,4 +77,15 @@ hypothalamus()
 #> 8  right         hypothalamus posterior         R_hypothalamus_posterior
 #> 9  right  hypothalamus tubular inferior  R_hypothalamus_tubular_inferior
 #> 10 right  hypothalamus tubular superior  R_hypothalamus_tubular_superior
+#>                           display
+#> 1  hypothalamus_anterior_inferior
+#> 2  hypothalamus_anterior_superior
+#> 3          hypothalamus_posterior
+#> 4   hypothalamus_tubular_inferior
+#> 5   hypothalamus_tubular_superior
+#> 6  hypothalamus_anterior_inferior
+#> 7  hypothalamus_anterior_superior
+#> 8          hypothalamus_posterior
+#> 9   hypothalamus_tubular_inferior
+#> 10  hypothalamus_tubular_superior
 ```

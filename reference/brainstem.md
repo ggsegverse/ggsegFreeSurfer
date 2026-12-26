@@ -58,16 +58,18 @@ brainstem()
 #> 
 #> ── brainstem ggseg atlas ───────────────────────────────────────────────────────
 #> Type: subcortical
-#> Regions: 4
-#> Hemispheres: NA
-#> Views: sagittal_1, axial_3, coronal_1
+#> Regions: 5
+#> Hemispheres: left, right, NA
+#> Views: coronal_1, sagittal_1
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>   hemi   region    label
-#> 1 <NA> midbrain Midbrain
-#> 2 <NA>     pons     Pons
-#> 3 <NA>  medulla  Medulla
-#> 4 <NA>      scp      SCP
+#>    hemi            region                   label           display
+#> 1  left cerebellum cortex  Left-Cerebellum-Cortex Cerebellum-Cortex
+#> 2 right cerebellum cortex Right-Cerebellum-Cortex Cerebellum-Cortex
+#> 3  <NA>          midbrain                Midbrain          Midbrain
+#> 4  <NA>              pons                    Pons              Pons
+#> 5  <NA>           medulla                 Medulla           Medulla
+#> 6  <NA>               scp                     SCP               SCP
 ```

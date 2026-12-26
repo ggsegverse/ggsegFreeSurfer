@@ -61,21 +61,21 @@ thalamus()
 #> Type: subcortical
 #> Regions: 26
 #> Hemispheres: left, right
-#> Views: axial_4, coronal_1, coronal_2, coronal_3
+#> Views: axial_4, coronal_1, coronal_2
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>    hemi region     label
-#> 1  left     av   Left-AV
-#> 2  left    cem  Left-CeM
-#> 3  left     cl   Left-CL
-#> 4  left     cm   Left-CM
-#> 5  left     ld   Left-LD
-#> 6  left    lgn  Left-LGN
-#> 7  left     lp   Left-LP
-#> 8  left   l sg Left-L-Sg
-#> 9  left    mdl  Left-MDl
-#> 10 left    mdm  Left-MDm
+#>    hemi region     label display
+#> 1  left     av   Left-AV      AV
+#> 2  left    cem  Left-CeM     CeM
+#> 3  left     cl   Left-CL      CL
+#> 4  left     cm   Left-CM      CM
+#> 5  left     ld   Left-LD      LD
+#> 6  left    lgn  Left-LGN     LGN
+#> 7  left     lp   Left-LP      LP
+#> 8  left   l sg Left-L-Sg    L-Sg
+#> 9  left    mdl  Left-MDl     MDl
+#> 10 left    mdm  Left-MDm     MDm
 #> ... with 42 more rows
 ```

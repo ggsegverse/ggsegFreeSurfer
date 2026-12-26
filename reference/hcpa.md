@@ -53,14 +53,14 @@ hcpa()
 #> Type: subcortical
 #> Regions: 2
 #> Hemispheres: left, right
-#> Views: axial_1, axial_2
+#> Views: axial_1
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>    hemi           region                  label
-#> 1  left  hippocampus ant   Left-Hippocampus-ant
-#> 2  left hippocampus post  Left-Hippocampus-post
-#> 3 right  hippocampus ant  Right-Hippocampus-ant
-#> 4 right hippocampus post Right-Hippocampus-post
+#>    hemi           region                  label          display
+#> 1  left  hippocampus ant   Left-Hippocampus-ant  Hippocampus-ant
+#> 2  left hippocampus post  Left-Hippocampus-post Hippocampus-post
+#> 3 right  hippocampus ant  Right-Hippocampus-ant  Hippocampus-ant
+#> 4 right hippocampus post Right-Hippocampus-post Hippocampus-post
 ```

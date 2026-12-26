@@ -53,22 +53,33 @@ destrieux()
 #> Type: cortical
 #> Regions: 74
 #> Hemispheres: left, right
-#> Views: inferior, lateral, superior, medial
+#> Views: inferior, lateral, medial, superior
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (vertices)
 #> ────────────────────────────────────────────────────────────────────────────────
 #>    hemi                   region                       label
-#> 1  left     G_and_S_frontomargin     lh_G_and_S_frontomargin
-#> 2  left    G_and_S_occipital_inf    lh_G_and_S_occipital_inf
-#> 3  left      G_and_S_paracentral      lh_G_and_S_paracentral
-#> 4  left       G_and_S_subcentral       lh_G_and_S_subcentral
-#> 5  left G_and_S_transv_frontopol lh_G_and_S_transv_frontopol
-#> 6  left       G_and_S_cingul-Ant       lh_G_and_S_cingul-Ant
-#> 7  left   G_and_S_cingul-Mid-Ant   lh_G_and_S_cingul-Mid-Ant
-#> 8  left  G_and_S_cingul-Mid-Post  lh_G_and_S_cingul-Mid-Post
-#> 9  left     G_cingul-Post-dorsal     lh_G_cingul-Post-dorsal
-#> 10 left    G_cingul-Post-ventral    lh_G_cingul-Post-ventral
+#> 1  left     g and s frontomargin     lh_G_and_S_frontomargin
+#> 2  left    g and s occipital inf    lh_G_and_S_occipital_inf
+#> 3  left      g and s paracentral      lh_G_and_S_paracentral
+#> 4  left       g and s subcentral       lh_G_and_S_subcentral
+#> 5  left g and s transv frontopol lh_G_and_S_transv_frontopol
+#> 6  left       g and s cingul ant       lh_G_and_S_cingul-Ant
+#> 7  left   g and s cingul mid ant   lh_G_and_S_cingul-Mid-Ant
+#> 8  left  g and s cingul mid post  lh_G_and_S_cingul-Mid-Post
+#> 9  left     g cingul post dorsal     lh_G_cingul-Post-dorsal
+#> 10 left    g cingul post ventral    lh_G_cingul-Post-ventral
+#>                     display
+#> 1      G_and_S_frontomargin
+#> 2     G_and_S_occipital_inf
+#> 3       G_and_S_paracentral
+#> 4        G_and_S_subcentral
+#> 5  G_and_S_transv_frontopol
+#> 6        G_and_S_cingul-Ant
+#> 7    G_and_S_cingul-Mid-Ant
+#> 8   G_and_S_cingul-Mid-Post
+#> 9      G_cingul-Post-dorsal
+#> 10    G_cingul-Post-ventral
 #> ... with 138 more rows
 plot(destrieux())
 ```

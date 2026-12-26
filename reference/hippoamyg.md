@@ -69,21 +69,21 @@ hippoamyg()
 #> Type: subcortical
 #> Regions: 28
 #> Hemispheres: left, right
-#> Views: axial_1, axial_2, coronal_1, coronal_2
+#> Views: axial_1, axial_2, coronal_1
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>    hemi              region                    label
-#> 1  left       parasubiculum       Left-parasubiculum
-#> 2  left                hata                Left-HATA
-#> 3  left             fimbria             Left-fimbria
-#> 4  left hippocampal fissure Left-hippocampal_fissure
-#> 5  left             hp tail             Left-HP_tail
-#> 6  left   presubiculum head   Left-presubiculum-head
-#> 7  left   presubiculum body   Left-presubiculum-body
-#> 8  left      subiculum head      Left-subiculum-head
-#> 9  left      subiculum body      Left-subiculum-body
-#> 10 left            ca1 head            Left-CA1-head
+#>    hemi              region                    label             display
+#> 1  left       parasubiculum       Left-parasubiculum       parasubiculum
+#> 2  left                hata                Left-HATA                HATA
+#> 3  left             fimbria             Left-fimbria             fimbria
+#> 4  left hippocampal fissure Left-hippocampal_fissure hippocampal_fissure
+#> 5  left             hp tail             Left-HP_tail             HP_tail
+#> 6  left   presubiculum head   Left-presubiculum-head   presubiculum-head
+#> 7  left   presubiculum body   Left-presubiculum-body   presubiculum-body
+#> 8  left      subiculum head      Left-subiculum-head      subiculum-head
+#> 9  left      subiculum body      Left-subiculum-body      subiculum-body
+#> 10 left            ca1 head            Left-CA1-head            CA1-head
 #> ... with 46 more rows
 ```
