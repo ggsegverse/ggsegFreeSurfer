@@ -57,6 +57,7 @@ pak::pak("ggsegverse/ggsegFreeSurfer")
 ```{r}
 #| label: dkt
 library(ggseg)
+library(ggseg.formats)
 library(ggsegFreeSurfer)
 
 plot(dkt())
