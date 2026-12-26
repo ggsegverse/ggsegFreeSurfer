@@ -30,27 +30,27 @@ thalamic nuclei combining ex vivo MRI and histology."
 \doi{10.1016/j.neuroimage.2018.08.012}
 }
 \seealso{
-Other ggseg_atlases: 
-\code{\link{brainstem}()},
-\code{\link{destrieux}()},
-\code{\link{dkt}()},
-\code{\link{hcpa}()},
-\code{\link{hippoamyg}()},
-\code{\link{hypothalamus}()}
+Other ggseg_atlases:
+\code{\link[=brainstem]{brainstem()}},
+\code{\link[=destrieux]{destrieux()}},
+\code{\link[=dkt]{dkt()}},
+\code{\link[=hcpa]{hcpa()}},
+\code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hypothalamus]{hypothalamus()}}
 
-Other subcortical_atlases: 
-\code{\link{brainstem}()},
-\code{\link{hcpa}()},
-\code{\link{hippoamyg}()},
-\code{\link{hypothalamus}()}
+Other subcortical_atlases:
+\code{\link[=brainstem]{brainstem()}},
+\code{\link[=hcpa]{hcpa()}},
+\code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hypothalamus]{hypothalamus()}}
 
-Other freesurfer_atlases: 
-\code{\link{brainstem}()},
-\code{\link{destrieux}()},
-\code{\link{dkt}()},
-\code{\link{hcpa}()},
-\code{\link{hippoamyg}()},
-\code{\link{hypothalamus}()}
+Other freesurfer_atlases:
+\code{\link[=brainstem]{brainstem()}},
+\code{\link[=destrieux]{destrieux()}},
+\code{\link[=dkt]{dkt()}},
+\code{\link[=hcpa]{hcpa()}},
+\code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hypothalamus]{hypothalamus()}}
 }
 \concept{freesurfer_atlases}
 \concept{ggseg_atlases}

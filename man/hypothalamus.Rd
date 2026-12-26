@@ -29,27 +29,27 @@ brain MRI." \emph{NeuroImage}, 223:117287.
 \doi{10.1016/j.neuroimage.2020.117287}
 }
 \seealso{
-Other ggseg_atlases: 
-\code{\link{brainstem}()},
-\code{\link{destrieux}()},
-\code{\link{dkt}()},
-\code{\link{hcpa}()},
-\code{\link{hippoamyg}()},
-\code{\link{thalamus}()}
+Other ggseg_atlases:
+\code{\link[=brainstem]{brainstem()}},
+\code{\link[=destrieux]{destrieux()}},
+\code{\link[=dkt]{dkt()}},
+\code{\link[=hcpa]{hcpa()}},
+\code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=thalamus]{thalamus()}}
 
-Other subcortical_atlases: 
-\code{\link{brainstem}()},
-\code{\link{hcpa}()},
-\code{\link{hippoamyg}()},
-\code{\link{thalamus}()}
+Other subcortical_atlases:
+\code{\link[=brainstem]{brainstem()}},
+\code{\link[=hcpa]{hcpa()}},
+\code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=thalamus]{thalamus()}}
 
-Other freesurfer_atlases: 
-\code{\link{brainstem}()},
-\code{\link{destrieux}()},
-\code{\link{dkt}()},
-\code{\link{hcpa}()},
-\code{\link{hippoamyg}()},
-\code{\link{thalamus}()}
+Other freesurfer_atlases:
+\code{\link[=brainstem]{brainstem()}},
+\code{\link[=destrieux]{destrieux()}},
+\code{\link[=dkt]{dkt()}},
+\code{\link[=hcpa]{hcpa()}},
+\code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=thalamus]{thalamus()}}
 }
 \concept{freesurfer_atlases}
 \concept{ggseg_atlases}

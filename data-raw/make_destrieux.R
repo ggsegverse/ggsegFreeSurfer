@@ -14,7 +14,9 @@ annot_files <- file.path(
   "label",
   c("lh.aparc.a2009s.annot", "rh.aparc.a2009s.annot")
 )
-stopifnot("fsaverage5 aparc.a2009s annots not found" = all(file.exists(annot_files)))
+stopifnot(
+  "fsaverage5 aparc.a2009s annots not found" = all(file.exists(annot_files))
+)
 
 destrieux <- create_cortical_from_annotation(
   input_annot = annot_files,

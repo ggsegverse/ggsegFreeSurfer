@@ -12,7 +12,7 @@ A \link[ggseg.formats:ggseg_atlas]{ggseg.formats::ggseg_atlas} object (cortical)
 \description{
 Brain atlas for the Destrieux cortical parcellation
 (aparc.a2009s) with 75 regions per hemisphere. Contains 2D
-polygon geometry for \code{\link[ggseg:ggbrain]{ggseg::geom_brain()}}.
+polygon geometry for \code{\link[ggseg:geom_brain]{ggseg::geom_brain()}}.
 }
 \examples{
 destrieux()
@@ -25,24 +25,24 @@ using standard anatomical nomenclature. \emph{NeuroImage},
 53(1), 1-15. \doi{10.1016/j.neuroimage.2010.06.010}
 }
 \seealso{
-Other ggseg_atlases: 
-\code{\link{brainstem}()},
-\code{\link{dkt}()},
-\code{\link{hcpa}()},
-\code{\link{hippoamyg}()},
-\code{\link{hypothalamus}()},
-\code{\link{thalamus}()}
+Other ggseg_atlases:
+\code{\link[=brainstem]{brainstem()}},
+\code{\link[=dkt]{dkt()}},
+\code{\link[=hcpa]{hcpa()}},
+\code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hypothalamus]{hypothalamus()}},
+\code{\link[=thalamus]{thalamus()}}
 
-Other cortical_atlases: 
-\code{\link{dkt}()}
+Other cortical_atlases:
+\code{\link[=dkt]{dkt()}}
 
-Other freesurfer_atlases: 
-\code{\link{brainstem}()},
-\code{\link{dkt}()},
-\code{\link{hcpa}()},
-\code{\link{hippoamyg}()},
-\code{\link{hypothalamus}()},
-\code{\link{thalamus}()}
+Other freesurfer_atlases:
+\code{\link[=brainstem]{brainstem()}},
+\code{\link[=dkt]{dkt()}},
+\code{\link[=hcpa]{hcpa()}},
+\code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hypothalamus]{hypothalamus()}},
+\code{\link[=thalamus]{thalamus()}}
 }
 \concept{cortical_atlases}
 \concept{freesurfer_atlases}

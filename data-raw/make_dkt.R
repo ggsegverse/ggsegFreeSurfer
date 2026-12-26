@@ -19,12 +19,21 @@ label_hemisphere <- function(hemi) {
     system2(
       file.path(fs_home, "bin", "mris_ca_label"),
       c(
-        "-l", file.path(subjects_dir, "fsaverage5", "label", paste0(hemi, ".cortex.label")),
-        "fsaverage5", hemi, "sphere.reg",
+        "-l",
+        file.path(
+          subjects_dir,
+          "fsaverage5",
+          "label",
+          paste0(hemi, ".cortex.label")
+        ),
+        "fsaverage5",
+        hemi,
+        "sphere.reg",
         file.path(fs_home, "average", paste0(hemi, ".DKTatlas40.gcs")),
         out
       ),
-      stdout = FALSE, stderr = FALSE
+      stdout = FALSE,
+      stderr = FALSE
     )
   )
   if (status != 0 || !file.exists(out)) {
