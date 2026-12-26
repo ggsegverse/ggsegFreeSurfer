@@ -150,7 +150,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "3654.56KB",
+  "fileSize": "3655.865KB",
   "releaseNotes": "https://github.com/ggsegverse/ggsegFreeSurfer/blob/main/NEWS.md",
   "readme": "https://github.com/ggsegverse/ggsegFreeSurfer/blob/main/README.md",
   "contIntegration": "https://github.com/ggsegverse/ggsegFreeSurfer/actions/workflows/R-CMD-check.yaml"
