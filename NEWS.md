@@ -1,5 +1,15 @@
-# ggsegFreeSurfer 1.0.1.9000
+# ggsegFreeSurfer 2.0.0
 
+- All atlases are rebuilt with the current ggseg.extra pipeline as S7
+  `ggseg_atlas` objects; `$` access no longer works, use the ggseg.formats
+  accessors. `region` follows the label/region/display contract and
+  `display` keeps the FreeSurfer spelling. Requires ggseg.formats >=
+  0.0.4.9073
+- `dkt()` is built by labelling `fsaverage5` with FreeSurfer's DKT40
+  classifier (`data-raw/make_dkt.R`); `destrieux()` has its own build
+  script
+- The cortical atlases are polished with the two-pass `atlas_polish()`
+  recipe, so they are smaller
 - Added `thalamus()`, a subcortical atlas of the 26 thalamic nuclei per
   hemisphere (Iglesias et al. 2018)
 - Added `hippoamyg()`, a subcortical atlas of the hippocampal subfields

@@ -172,7 +172,7 @@ hc_raw <- create_subcortical_from_volume(
   input_volume = seg_file,
   input_lut = combined_lut,
   atlas_name = "hcpa",
-  views = views,
+  slabs = views,
   output_dir = data_raw,
   skip_existing = TRUE,
   cleanup = FALSE
@@ -184,7 +184,7 @@ hc_raw <- create_subcortical_from_volume(
 # removed below.
 hc_raw <- atlas_region_op(
   hc_raw,
-  x = "^cortex",
+  x = "Cerebral-Cortex$",
   y = "White-Matter$",
   action = "difference",
   into = "cortex"
@@ -205,10 +205,14 @@ hc <- hc_raw |>
   atlas_region_remove("CC_", match_on = "label") |>
   # Everything except the four hippocampus parts becomes grey context.
   # "Hippocampus" is deliberately absent from this pattern.
+  # The posterior fossa is dropped rather than demoted. This atlas parcels
+  # nothing there, so the cerebellum and brainstem read as a grey blob under
+  # the ribbon that oriented nobody.
+  atlas_region_remove("Cerebellum|Brain-Stem", match_on = "label") |>
   atlas_region_contextual(
     paste0(
       "Caudate|Putamen|Pallidum|-Thalamus|Amygdala|Accumbens",
-      "|VentralDC|Cerebellum|Brain-Stem|Optic-Chiasm",
+      "|VentralDC|Optic-Chiasm",
       "|unknown|Background"
     ),
     "label"
@@ -223,7 +227,7 @@ empty_views <- vapply(
   unique(hc_sf$view),
   function(v) {
     rows <- hc_sf[hc_sf$view == v, ]
-    !any(rows$label %in% hc$core$label)
+    !any(rows$label %in% atlas_labels(hc))
   },
   logical(1)
 )
@@ -236,22 +240,21 @@ if (length(empty_views) > 0) {
 hc <- hc |>
   atlas_view_gather() |>
   atlas_smooth(
-    keep = NULL,
-    smoothness = 3,
-    exclude = "^cortex"
+    smoothness = 0.6,
+    exclude = ggseg.formats::context()
   )
 
 # Cortex outline: heavier close for a smooth silhouette plus light vertex
 # simplification, kept low enough to preserve anatomical holes.
 hc_2 <- atlas_smooth(
   hc,
-  keep = 0.1,
-  smoothness = 7,
-  labels = "^cortex"
-)
+  smoothness = 1,
+  labels = ggseg.formats::context()
+) |>
+  atlas_simplify(keep = 0.1, labels = ggseg.formats::context())
 plot(hc_2)
 
-cli::cli_alert_success("hcpa: {nrow(hc$core)} regions")
+cli::cli_alert_success("hcpa: {length(atlas_labels(hc))} regions")
 print(hc_2)
 
 # ── 6. Save into sysdata.rda alongside the other atlases ──────────────────
@@ -260,7 +263,19 @@ if (file.exists(sysdata_path)) {
   load(sysdata_path)
 }
 
+# One slab of the two draws all four parts; the second repeated it.
+hc_2 <- ggseg.formats::atlas_view_keep(hc_2, c("axial_1"))
+
 .hcpa <- hc_2
+
+undrawn <- ggseg.formats::atlas_undrawn(.hcpa)
+if (length(undrawn)) {
+  cli::cli_abort(c(
+    "The kept slabs no longer draw every structure.",
+    "x" = "Undrawn: {.val {undrawn}}"
+  ))
+}
+
 
 usethis::use_data(
   .dkt,

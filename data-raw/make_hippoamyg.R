@@ -44,7 +44,7 @@
 #      polygons post-build, leaving the smooth `cortex_` outline plus the
 #      neighbouring subcortical structures as anatomical context around the
 #      hippocampal subfields and amygdala nuclei.
-#   e) Applies atlas_smooth() to tidy the 2D contours.
+#   e) Applies atlas_smooth()/atlas_simplify() to tidy the 2D contours.
 #
 # References:
 #   Iglesias JE, et al. (2015). "A computational atlas of the hippocampal
@@ -254,6 +254,9 @@ custom_lut <- rbind(
   )
 )
 
+# The standard LUT carries legacy rows under the same Left-/Right- names
+# (idx 193-200); only the custom rows are in the volume.
+std_lut <- std_lut[!std_lut$label %in% custom_lut$label, ]
 combined_lut <- rbind(std_lut, custom_lut)
 
 # ── 4. Derive slice views from the subregion bounding box ───────────────
@@ -296,7 +299,7 @@ ha_raw <- create_subcortical_from_volume(
   input_volume = seg_file,
   input_lut = combined_lut,
   atlas_name = "hippoamyg",
-  views = views,
+  slabs = views,
   output_dir = data_raw,
   skip_existing = TRUE,
   cleanup = FALSE
@@ -310,7 +313,7 @@ ha_raw <- create_subcortical_from_volume(
 # so it stays contextual grey. Must run before White-Matter is removed below.
 ha_raw <- atlas_region_op(
   ha_raw,
-  x = "^cortex",
+  x = "Cerebral-Cortex$",
   y = "White-Matter$",
   action = "difference",
   into = "cortex"
@@ -329,10 +332,14 @@ ha <- ha_raw |>
   atlas_region_remove("choroid-plexus", match_on = "label") |>
   atlas_region_remove("vessel", match_on = "label") |>
   atlas_region_remove("CC_", match_on = "label") |>
+  # The posterior fossa is dropped rather than demoted. This atlas parcels
+  # nothing there, so the cerebellum and brainstem read as a grey blob under
+  # the ribbon that oriented nobody.
+  atlas_region_remove("Cerebellum|Brain-Stem", match_on = "label") |>
   atlas_region_contextual(
     paste0(
       "Caudate|Putamen|Pallidum|Thalamus|Accumbens",
-      "|VentralDC|Cerebellum|Brain-Stem|Optic-Chiasm",
+      "|VentralDC|Optic-Chiasm",
       "|unknown|Background"
     ),
     "label"
@@ -351,7 +358,7 @@ empty_views <- vapply(
   unique(ha_sf$view),
   function(v) {
     rows <- ha_sf[ha_sf$view == v, ]
-    !any(rows$label %in% ha$core$label)
+    !any(rows$label %in% atlas_labels(ha))
   },
   logical(1)
 )
@@ -364,9 +371,8 @@ if (length(empty_views) > 0) {
 ha <- ha |>
   atlas_view_gather() |>
   atlas_smooth(
-    keep = NULL,
-    smoothness = 3,
-    exclude = "^cortex"
+    smoothness = 0.6,
+    exclude = ggseg.formats::context()
   )
 
 # Cortex outline gets a heavier close so the silhouette reads smooth at
@@ -383,13 +389,13 @@ ha <- ha |>
 ha_2 <-
   atlas_smooth(
     ha,
-    keep = 0.1,
-    smoothness = 7,
-    labels = "^cortex"
-  )
+    smoothness = 1,
+    labels = ggseg.formats::context()
+  ) |>
+  atlas_simplify(keep = 0.1, labels = ggseg.formats::context())
 plot(ha_2)
 
-cli::cli_alert_success("hippoamyg: {nrow(ha$core)} regions")
+cli::cli_alert_success("hippoamyg: {length(atlas_labels(ha))} regions")
 print(ha_2)
 
 # ── 7. Save into sysdata.rda alongside the other atlases ────────────────
@@ -398,7 +404,23 @@ if (file.exists(sysdata_path)) {
   load(sysdata_path)
 }
 
+# Three slabs of the four draw all 56 structures between them. The
+# fourth repeated what these already show.
+ha_2 <- ggseg.formats::atlas_view_keep(
+  ha_2,
+  c("axial_1", "axial_2", "coronal_1")
+)
+
 .hippoamyg <- ha_2
+
+undrawn <- ggseg.formats::atlas_undrawn(.hippoamyg)
+if (length(undrawn)) {
+  cli::cli_abort(c(
+    "The kept slabs no longer draw every structure.",
+    "x" = "Undrawn: {.val {undrawn}}"
+  ))
+}
+
 
 usethis::use_data(
   .dkt,

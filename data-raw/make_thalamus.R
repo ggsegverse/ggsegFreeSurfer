@@ -36,7 +36,7 @@
 #      outline as brain context plus the standard subcortical
 #      structures (Caudate, Putamen, Hippocampus, Amygdala, etc.)
 #      as anatomical context around the thalamic nuclei.
-#   f) Applies atlas_smooth() to tidy the 2D contours.
+#   f) Applies atlas_smooth()/atlas_simplify() to tidy the 2D contours.
 #
 # Reference: Iglesias JE, et al. (2018). "A probabilistic atlas of the
 #   human thalamic nuclei combining ex vivo MRI and histology."
@@ -231,7 +231,7 @@ thal_raw <- create_subcortical_from_volume(
   input_volume = seg_file,
   input_lut = lut_file,
   atlas_name = "thalamus",
-  views = views,
+  slabs = views,
   output_dir = data_raw,
   skip_existing = TRUE,
   cleanup = FALSE
@@ -240,7 +240,19 @@ thal_raw <- create_subcortical_from_volume(
 # ── 4. Post-process: drop polygons aseg doesn't show either ───────────
 cli::cli_h2("Post-processing atlas")
 
+# Punch the cerebral white matter out of the ribbon before anything removes
+# either operand, so slices show a hollow cortical ribbon rather than a solid
+# grey blob. The pipeline hands over the ribbon as `Left-/Right-Cerebral-
+# Cortex`; it used to emit a ready-made `cortex_` silhouette, and this script
+# had been relying on that, so the removal below was deleting the ribbon and
+# leaving the atlas with no backdrop at all.
 thal <- thal_raw |>
+  atlas_region_op(
+    x = "Cerebral-Cortex$",
+    y = "Cerebral-White-Matter$",
+    action = "difference",
+    into = "cortex"
+  ) |>
   atlas_region_remove("White-Matter", match_on = "label") |>
   atlas_region_remove("WM-hypointensities", match_on = "label") |>
   atlas_region_remove("-Ventricle", match_on = "label") |>
@@ -250,10 +262,14 @@ thal <- thal_raw |>
   atlas_region_remove("choroid-plexus", match_on = "label") |>
   atlas_region_remove("vessel", match_on = "label") |>
   atlas_region_remove("CC_", match_on = "label") |>
+  # The posterior fossa is dropped rather than demoted. This atlas parcels
+  # nothing there, so the cerebellum and brainstem read as a grey blob under
+  # the ribbon that oriented nobody.
+  atlas_region_remove("Cerebellum|Brain-Stem", match_on = "label") |>
   atlas_region_contextual(
     paste0(
       "Caudate|Putamen|Pallidum|Hippocampus|Amygdala|Accumbens",
-      "|VentralDC|Cerebellum|Brain-Stem|Optic-Chiasm",
+      "|VentralDC|Optic-Chiasm",
       "|unknown|Background"
     ),
     "label"
@@ -266,9 +282,8 @@ thal <- thal_raw |>
   atlas_view_remove(c("axial_1", "axial_2", "axial_3", "coronal_4")) |>
   atlas_view_gather() |>
   atlas_smooth(
-    keep = NULL,
-    smoothness = 3,
-    exclude = "cortex_"
+    smoothness = 0.6,
+    exclude = ggseg.formats::context()
   )
 
 # Don't atlas_smooth the cortex_ — heavy simplification (keep=0.05) on a
@@ -284,13 +299,13 @@ thal <- thal_raw |>
 # polygon size sensible.
 thal_2 <- atlas_smooth(
   thal,
-  keep = 0.5,
-  smoothness = 4,
-  labels = "cortex_"
-)
+  smoothness = 0.8,
+  labels = ggseg.formats::context()
+) |>
+  atlas_simplify(keep = 0.5, labels = ggseg.formats::context())
 plot(thal_2)
 
-cli::cli_alert_success("thal: {nrow(thal$core)} regions")
+cli::cli_alert_success("thal: {length(atlas_labels(thal))} regions")
 print(thal_2)
 
 # ── 5. Save into sysdata.rda alongside the other atlases ──────────────
@@ -299,7 +314,23 @@ if (file.exists(sysdata_path)) {
   load(sysdata_path)
 }
 
+# Three slabs of the four draw all 52 nuclei between them. The fourth
+# repeated what these already show.
+thal_2 <- ggseg.formats::atlas_view_keep(
+  thal_2,
+  c("axial_4", "coronal_1", "coronal_2")
+)
+
 .thalamus <- thal_2
+
+undrawn <- ggseg.formats::atlas_undrawn(.thalamus)
+if (length(undrawn)) {
+  cli::cli_abort(c(
+    "The kept slabs no longer draw every structure.",
+    "x" = "Undrawn: {.val {undrawn}}"
+  ))
+}
+
 
 usethis::use_data(
   .dkt,
