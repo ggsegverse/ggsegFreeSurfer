@@ -282,12 +282,9 @@ if (file.exists(sysdata_path)) {
   load(sysdata_path)
 }
 
-# Three slabs of the six draw all four structures between them, one of
-# each plane. The other three repeated what these already show.
-bs_2 <- ggseg.formats::atlas_view_keep(
-  bs_2,
-  c("axial_1", "coronal_1", "sagittal_1")
-)
+# The coronal and sagittal slabs draw all four structures between them;
+# the axial slabs repeat what these already show.
+bs_2 <- ggseg.formats::atlas_view_keep(bs_2, c("coronal_1", "sagittal_1"))
 
 .brainstem <- bs_2
 
