@@ -37,7 +37,7 @@
 #   d) Removes White-Matter, ventricles, CSF and similar polygons
 #      post-build, punches the white matter out of the cortex silhouette,
 #      and keeps the neighbouring subcortical structures as context.
-#   e) Applies atlas_smooth() to tidy the 2D contours.
+#   e) Applies atlas_smooth()/atlas_simplify() to tidy the 2D contours.
 #
 # Reference: Iglesias JE, et al. (2015). "Bayesian segmentation of
 #   brainstem structures in MRI." NeuroImage, 113:184-195.
@@ -193,7 +193,7 @@ bs_raw <- create_subcortical_from_volume(
   input_volume = seg_file,
   input_lut = lut_file,
   atlas_name = "brainstem",
-  views = views,
+  slabs = views,
   output_dir = data_raw,
   skip_existing = TRUE,
   cleanup = FALSE
@@ -205,7 +205,7 @@ bs_raw <- create_subcortical_from_volume(
 # run before White-Matter is removed below.
 bs_raw <- atlas_region_op(
   bs_raw,
-  x = "^cortex",
+  x = "Cerebral-Cortex$",
   y = "White-Matter$",
   action = "difference",
   into = "cortex"
@@ -224,10 +224,16 @@ bs <- bs_raw |>
   atlas_region_remove("choroid-plexus", match_on = "label") |>
   atlas_region_remove("vessel", match_on = "label") |>
   atlas_region_remove("CC_", match_on = "label") |>
+  # The cerebellum stays, unlike the other atlases in this package, where a
+  # fossa carrying no parcel is dropped as blob. Here it is the bed the
+  # brainstem sits in: the lowest axial slab catches the medulla and nothing
+  # else, so without the cerebellum around it that panel is a lone shape on
+  # white. The slab cannot be dropped either -- it is the only one that draws
+  # the medulla at all.
   atlas_region_contextual(
     paste0(
       "Caudate|Putamen|Pallidum|Thalamus|Hippocampus|Amygdala|Accumbens",
-      "|VentralDC|Cerebellum|Optic-Chiasm",
+      "|VentralDC|Optic-Chiasm",
       "|unknown|Background"
     ),
     "label"
@@ -239,7 +245,7 @@ empty_views <- vapply(
   unique(bs_sf$view),
   function(v) {
     rows <- bs_sf[bs_sf$view == v, ]
-    !any(rows$label %in% bs$core$label)
+    !any(rows$label %in% atlas_labels(bs))
   },
   logical(1)
 )
@@ -252,9 +258,8 @@ if (length(empty_views) > 0) {
 bs <- bs |>
   atlas_view_gather() |>
   atlas_smooth(
-    keep = NULL,
-    smoothness = 3,
-    exclude = "^cortex"
+    smoothness = 0.6,
+    exclude = ggseg.formats::context()
   )
 
 # Cortex outline gets a heavier close so the silhouette reads smooth, plus
@@ -262,13 +267,13 @@ bs <- bs |>
 # low enough to preserve the anatomical ventricle/WM holes.
 bs_2 <- atlas_smooth(
   bs,
-  keep = 0.1,
-  smoothness = 7,
-  labels = "^cortex"
-)
+  smoothness = 1,
+  labels = ggseg.formats::context()
+) |>
+  atlas_simplify(keep = 0.1, labels = ggseg.formats::context())
 plot(bs_2)
 
-cli::cli_alert_success("brainstem: {nrow(bs$core)} regions")
+cli::cli_alert_success("brainstem: {length(atlas_labels(bs))} regions")
 print(bs_2)
 
 # ── 6. Save into sysdata.rda alongside the other atlases ─────────────────
@@ -277,7 +282,20 @@ if (file.exists(sysdata_path)) {
   load(sysdata_path)
 }
 
+# The coronal and sagittal slabs draw all four structures between them;
+# the axial slabs repeat what these already show.
+bs_2 <- ggseg.formats::atlas_view_keep(bs_2, c("coronal_1", "sagittal_1"))
+
 .brainstem <- bs_2
+
+undrawn <- ggseg.formats::atlas_undrawn(.brainstem)
+if (length(undrawn)) {
+  cli::cli_abort(c(
+    "The kept slabs no longer draw every structure.",
+    "x" = "Undrawn: {.val {undrawn}}"
+  ))
+}
+
 
 usethis::use_data(
   .dkt,

@@ -40,7 +40,7 @@
 #   d) Removes White-Matter, ventricles, CSF and similar polygons
 #      post-build, punches the white matter out of the cortex silhouette,
 #      and keeps the neighbouring subcortical structures as context.
-#   e) Applies atlas_smooth() to tidy the 2D contours.
+#   e) Applies atlas_smooth()/atlas_simplify() to tidy the 2D contours.
 #
 # Reference: Billot B, et al. (2020). "Automated segmentation of the
 #   hypothalamus and associated subunits in brain MRI." NeuroImage,
@@ -188,9 +188,8 @@ hyp_raw <- create_subcortical_from_volume(
   input_volume = seg_file,
   input_lut = lut_file,
   atlas_name = "hypothalamus",
-  views = views,
+  slabs = views,
   output_dir = data_raw,
-  dilate = 3,
   skip_existing = TRUE,
   cleanup = FALSE
 )
@@ -201,7 +200,7 @@ hyp_raw <- create_subcortical_from_volume(
 # run before White-Matter is removed below.
 hyp_raw <- atlas_region_op(
   hyp_raw,
-  x = "^cortex",
+  x = "Cerebral-Cortex$",
   y = "White-Matter$",
   action = "difference",
   into = "cortex"
@@ -224,10 +223,14 @@ hyp <- hyp_raw |>
   # insensitively, so a bare "Thalamus" also matches "hypothalamus" and would
   # demote every subunit to context. The leading hyphen matches the aseg
   # "Left-/Right-Thalamus" labels without catching "L_hypothalamus_*".
+  # The posterior fossa is dropped rather than demoted. This atlas parcels
+  # nothing there, so the cerebellum and brainstem read as a grey blob under
+  # the ribbon that oriented nobody.
+  atlas_region_remove("Cerebellum|Brain-Stem", match_on = "label") |>
   atlas_region_contextual(
     paste0(
       "Caudate|Putamen|Pallidum|-Thalamus|Hippocampus|Amygdala|Accumbens",
-      "|VentralDC|Cerebellum|Brain-Stem|Optic-Chiasm",
+      "|VentralDC|Optic-Chiasm",
       "|unknown|Background"
     ),
     "label"
@@ -243,7 +246,7 @@ empty_views <- vapply(
   unique(hyp_sf$view),
   function(v) {
     rows <- hyp_sf[hyp_sf$view == v, ]
-    !any(rows$label %in% hyp$core$label)
+    !any(rows$label %in% atlas_labels(hyp))
   },
   logical(1)
 )
@@ -256,9 +259,8 @@ if (length(empty_views) > 0) {
 hyp <- hyp |>
   atlas_view_gather() |>
   atlas_smooth(
-    keep = NULL,
-    smoothness = 3,
-    exclude = "^cortex"
+    smoothness = 0.6,
+    exclude = ggseg.formats::context()
   )
 
 # Cortex outline gets a heavier close so the silhouette reads smooth, plus
@@ -266,13 +268,13 @@ hyp <- hyp |>
 # low enough to preserve the anatomical ventricle/WM holes.
 hyp_2 <- atlas_smooth(
   hyp,
-  keep = 0.1,
-  smoothness = 7,
-  labels = "^cortex"
-)
+  smoothness = 1,
+  labels = ggseg.formats::context()
+) |>
+  atlas_simplify(keep = 0.1, labels = ggseg.formats::context())
 plot(hyp_2)
 
-cli::cli_alert_success("hypothalamus: {nrow(hyp$core)} regions")
+cli::cli_alert_success("hypothalamus: {length(atlas_labels(hyp))} regions")
 print(hyp_2)
 
 # ── 6. Save into sysdata.rda alongside the other atlases ─────────────────
@@ -281,7 +283,20 @@ if (file.exists(sysdata_path)) {
   load(sysdata_path)
 }
 
+# Two slabs of the five draw all ten subunits between them, one of each
+# plane. The other three repeated what these already show.
+hyp_2 <- ggseg.formats::atlas_view_keep(hyp_2, c("axial_1", "coronal_3"))
+
 .hypothalamus <- hyp_2
+
+undrawn <- ggseg.formats::atlas_undrawn(.hypothalamus)
+if (length(undrawn)) {
+  cli::cli_abort(c(
+    "The kept slabs no longer draw every structure.",
+    "x" = "Undrawn: {.val {undrawn}}"
+  ))
+}
+
 
 usethis::use_data(
   .dkt,
