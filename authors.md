@@ -15,12 +15,12 @@ Source:
 
 Mowinckel A, Vidal-Piñeiro D (2026). *ggsegFreeSurfer: FreeSurfer Brain
 Atlases for the 'ggseg' Ecosystem*. R package version 2.0.0,
-<https://github.com/ggsegverse/ggsegFreeSurfer>.
+<https://ggsegverse.github.io/ggsegFreeSurfer/>.
 
     @Manual{,
       title = {ggsegFreeSurfer: FreeSurfer Brain Atlases for the 'ggseg' Ecosystem},
       author = {Athanasia Mo Mowinckel and Didac Vidal-Piñeiro},
       year = {2026},
       note = {R package version 2.0.0},
-      url = {https://github.com/ggsegverse/ggsegFreeSurfer},
+      url = {https://ggsegverse.github.io/ggsegFreeSurfer/},
     }
