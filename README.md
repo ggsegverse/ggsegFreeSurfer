@@ -40,6 +40,7 @@ pak::pak("ggsegverse/ggsegFreeSurfer")
 
 ``` r
 library(ggseg)
+library(ggseg.formats)
 library(ggsegFreeSurfer)
 
 plot(dkt())
