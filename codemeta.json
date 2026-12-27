@@ -4,6 +4,7 @@
   "identifier": "ggsegFreeSurfer",
   "description": "FreeSurfer cortical and subcortical brain atlases for the 'ggseg' ecosystem. Provides unified 'ggseg_atlas' objects with 2D polygon geometry and 3D mesh or vertex data, for use with 'ggseg' and 'ggseg3d'.",
   "name": "ggsegFreeSurfer: FreeSurfer Brain Atlases for the 'ggseg' Ecosystem",
+  "relatedLink": "https://ggsegverse.github.io/ggsegFreeSurfer/",
   "codeRepository": "https://github.com/ggsegverse/ggsegFreeSurfer",
   "issueTracker": "https://github.com/ggsegverse/ggsegFreeSurfer/issues",
   "license": "https://spdx.org/licenses/MIT",
@@ -150,7 +151,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "3655.865KB",
+  "fileSize": "3574.773KB",
   "releaseNotes": "https://github.com/ggsegverse/ggsegFreeSurfer/blob/main/NEWS.md",
   "readme": "https://github.com/ggsegverse/ggsegFreeSurfer/blob/main/README.md",
   "contIntegration": "https://github.com/ggsegverse/ggsegFreeSurfer/actions/workflows/R-CMD-check.yaml"
