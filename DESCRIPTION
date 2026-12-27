@@ -30,7 +30,7 @@ Remotes:
     ggsegverse/ggseg,
     ggsegverse/ggseg.formats,
     ggsegverse/ggseg3d
-URL: https://github.com/ggsegverse/ggsegFreeSurfer
+URL: https://ggsegverse.github.io/ggsegFreeSurfer/, https://github.com/ggsegverse/ggsegFreeSurfer
 BugReports: https://github.com/ggsegverse/ggsegFreeSurfer/issues
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3
