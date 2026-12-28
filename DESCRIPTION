@@ -1,6 +1,6 @@
 Package: ggsegFreeSurfer
-Title: FreeSurfer Brain Atlases for the 'ggseg' Ecosystem
-Version: 2.0.0
+Title: FreeSurfer Brain Atlases for the 'ggsegverse' Ecosystem
+Version: 2.0.1
 Authors@R: c(person("Athanasia Mo", "Mowinckel",
                     email = "a.m.mowinckel@psykologi.uio.no",
                     role = c("aut", "cre"),
@@ -9,7 +9,7 @@ Authors@R: c(person("Athanasia Mo", "Mowinckel",
                     email = "d.v.pineiro@psykologi.uio.no",
                     role = c("aut"),
                     comment = c(ORCID = "0000-0001-9997-9156")))
-Description: FreeSurfer cortical and subcortical brain atlases for the 'ggseg'
+Description: FreeSurfer cortical and subcortical brain atlases for the 'ggsegverse'
     ecosystem. Provides unified 'ggseg_atlas' objects with 2D polygon geometry
     and 3D mesh or vertex data, for use with 'ggseg' and 'ggseg3d'.
 License: MIT + file LICENSE
