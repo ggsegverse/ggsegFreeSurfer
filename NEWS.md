@@ -1,3 +1,7 @@
+# ggsegFreeSurfer 2.0.1
+
+- The package describes itself as part of the ggsegverse
+
 # ggsegFreeSurfer 2.0.0
 
 - All atlases are rebuilt with the current ggseg.extra pipeline as S7
