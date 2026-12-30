@@ -241,20 +241,7 @@ hyp <- hyp_raw |>
   atlas_region_rename("^[lr] ", "")
 
 # Drop slabs that contain only context (no subunit).
-hyp_sf <- ggseg.formats::atlas_sf(hyp)
-empty_views <- vapply(
-  unique(hyp_sf$view),
-  function(v) {
-    rows <- hyp_sf[hyp_sf$view == v, ]
-    !any(rows$label %in% atlas_labels(hyp))
-  },
-  logical(1)
-)
-empty_views <- names(empty_views)[empty_views]
-if (length(empty_views) > 0) {
-  cli::cli_alert_info("Dropping context-only view{?s}: {.val {empty_views}}")
-  hyp <- atlas_view_remove(hyp, empty_views)
-}
+hyp <- atlas_view_remove_empty(hyp)
 
 hyp <- hyp |>
   atlas_view_gather() |>

@@ -240,20 +240,7 @@ bs <- bs_raw |>
   )
 
 # Drop slabs that contain only context (no substructure).
-bs_sf <- ggseg.formats::atlas_sf(bs)
-empty_views <- vapply(
-  unique(bs_sf$view),
-  function(v) {
-    rows <- bs_sf[bs_sf$view == v, ]
-    !any(rows$label %in% atlas_labels(bs))
-  },
-  logical(1)
-)
-empty_views <- names(empty_views)[empty_views]
-if (length(empty_views) > 0) {
-  cli::cli_alert_info("Dropping context-only view{?s}: {.val {empty_views}}")
-  bs <- atlas_view_remove(bs, empty_views)
-}
+bs <- atlas_view_remove_empty(bs)
 
 bs <- bs |>
   atlas_view_gather() |>
