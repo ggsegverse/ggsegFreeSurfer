@@ -299,7 +299,7 @@ ha_raw <- create_subcortical_from_volume(
   input_volume = seg_file,
   input_lut = combined_lut,
   atlas_name = "hippoamyg",
-  slabs = views,
+  views = views,
   output_dir = data_raw,
   skip_existing = TRUE,
   cleanup = FALSE
@@ -377,9 +377,9 @@ ha_2 <-
   atlas_smooth(
     ha,
     smoothness = 1,
-    labels = ggseg.formats::context()
+    pattern = ggseg.formats::context()
   ) |>
-  atlas_simplify(keep = 0.1, labels = ggseg.formats::context())
+  atlas_simplify(keep = 0.1, pattern = ggseg.formats::context())
 plot(ha_2)
 
 cli::cli_alert_success("hippoamyg: {length(atlas_labels(ha))} regions")

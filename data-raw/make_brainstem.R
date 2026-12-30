@@ -193,7 +193,7 @@ bs_raw <- create_subcortical_from_volume(
   input_volume = seg_file,
   input_lut = lut_file,
   atlas_name = "brainstem",
-  slabs = views,
+  views = views,
   output_dir = data_raw,
   skip_existing = TRUE,
   cleanup = FALSE
@@ -255,9 +255,9 @@ bs <- bs |>
 bs_2 <- atlas_smooth(
   bs,
   smoothness = 1,
-  labels = ggseg.formats::context()
+  pattern = ggseg.formats::context()
 ) |>
-  atlas_simplify(keep = 0.1, labels = ggseg.formats::context())
+  atlas_simplify(keep = 0.1, pattern = ggseg.formats::context())
 plot(bs_2)
 
 cli::cli_alert_success("brainstem: {length(atlas_labels(bs))} regions")

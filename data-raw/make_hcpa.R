@@ -172,7 +172,7 @@ hc_raw <- create_subcortical_from_volume(
   input_volume = seg_file,
   input_lut = combined_lut,
   atlas_name = "hcpa",
-  slabs = views,
+  views = views,
   output_dir = data_raw,
   skip_existing = TRUE,
   cleanup = FALSE
@@ -236,9 +236,9 @@ hc <- hc |>
 hc_2 <- atlas_smooth(
   hc,
   smoothness = 1,
-  labels = ggseg.formats::context()
+  pattern = ggseg.formats::context()
 ) |>
-  atlas_simplify(keep = 0.1, labels = ggseg.formats::context())
+  atlas_simplify(keep = 0.1, pattern = ggseg.formats::context())
 plot(hc_2)
 
 cli::cli_alert_success("hcpa: {length(atlas_labels(hc))} regions")
