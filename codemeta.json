@@ -8,7 +8,7 @@
   "codeRepository": "https://github.com/ggsegverse/ggsegFreeSurfer",
   "issueTracker": "https://github.com/ggsegverse/ggsegFreeSurfer/issues",
   "license": "https://spdx.org/licenses/MIT",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "R",
@@ -151,7 +151,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "3574.773KB",
+  "fileSize": "3590.336KB",
   "releaseNotes": "https://github.com/ggsegverse/ggsegFreeSurfer/blob/main/NEWS.md",
   "readme": "https://github.com/ggsegverse/ggsegFreeSurfer/blob/main/README.md",
   "contIntegration": "https://github.com/ggsegverse/ggsegFreeSurfer/actions/workflows/R-CMD-check.yaml"
