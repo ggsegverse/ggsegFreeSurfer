@@ -11,6 +11,7 @@ FreeSurfer cortical and subcortical brain atlases for the 'ggseg' ecosystem. Pro
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://ggsegverse.github.io/ggsegFreeSurfer/}
   \item \url{https://github.com/ggsegverse/ggsegFreeSurfer}
   \item Report bugs at \url{https://github.com/ggsegverse/ggsegFreeSurfer/issues}
 }
@@ -23,6 +24,11 @@ Authors:
 \itemize{
   \item Athanasia Mo Mowinckel \email{a.m.mowinckel@psykologi.uio.no} (\href{https://orcid.org/0000-0002-5756-0223}{ORCID})
   \item Didac Vidal-Piñeiro \email{d.v.pineiro@psykologi.uio.no} (\href{https://orcid.org/0000-0001-9997-9156}{ORCID})
+}
+
+Other contributors:
+\itemize{
+  \item Alice Ballerini (SubPlots anatomical templates (CC BY 4.0)) [contributor, copyright holder]
 }
 
 }
