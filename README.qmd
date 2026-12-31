@@ -117,7 +117,29 @@ plot(brainstem())
 plot(hypothalamus())
 ```
 
+## Schematic amygdala, hippocampus and thalamus
+
+Hand-drawn schematics of the FreeSurfer subregions,
+for when the projected slices above are too crowded to read.
+They keep which subregions border which, not their true shape.
+
+```{r}
+#| label: schematics
+#| fig-height: 3
+plot(amygdala_schematic())
+plot(hippocampus_schematic())
+plot(thalamus_schematic())
+```
+
 ## Data source
+
+The schematic templates are from SubPlots by Alice Ballerini
+(<https://github.com/aliceballerini/SubPlots-Toolbox>),
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Ballerini A, Sintu T, Larivière S, & Vaudano AE (2026).
+SubPlots: A Visualization Toolbox for FreeSurfer Subregional Segmentations
+of the Amygdala, Hippocampus, and Thalamus. *bioRxiv*.
+<https://doi.org/10.64898/2026.12.15.774116>
 
 Desikan RS, Segonne F, Fischl B, Quinn BT, Dickerson BC, Blacker D, ... &
 Killiany RJ (2006). An automated labeling system for subdividing the human

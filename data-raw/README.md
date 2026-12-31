@@ -21,6 +21,7 @@ FreeSurfer 7.4.1 with `FREESURFER_HOME` set and the `cvs_avg35` subject availabl
 | `brainstem`        | `brainstemSsLabels.mgz`                                               | `segment_subregions brainstem --cross cvs_avg35`               | FS tool → **bundled TF CNN** (Iglesias 2015)               |
 | `hypothalamus`     | `hypothalamic_subunits.mgz`                                           | `mri_segment_hypothalamic_subunits --i cvs_avg35/mri/norm.mgz` | FS tool → **bundled TF CNN** (Billot 2020)                 |
 | `hcpa`             | anterior/posterior split of the aseg hippocampus                      | — (pure R, RAS-y median split)                                 | R only                                                     |
+| `*_schematic`      | SubPlots hand-drawn templates (`data-raw/subplots/`)                  | — (pure R, `make_schematics.R`)                                | R only                                                     |
 
 ## Note on Python
 

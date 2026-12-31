@@ -12,3 +12,4 @@
 
 # Build logs.
 *.log
+!subplots/

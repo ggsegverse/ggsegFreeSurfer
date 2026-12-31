@@ -1,3 +1,11 @@
+# ggsegFreeSurfer 2.1.0
+
+- Added `amygdala_schematic()`, `hippocampus_schematic()` and
+  `thalamus_schematic()`: 2D-only schematics of the FreeSurfer subregions,
+  from the SubPlots templates (Ballerini et al. 2026, CC BY 4.0). Labels
+  match `hippoamyg()` and `thalamus()`, except the hippocampal whole
+  subfields, the subicular complex and the pulvinar
+
 # ggsegFreeSurfer 2.0.1
 
 - `region` drops the tokens that name no structure -- a hemisphere left

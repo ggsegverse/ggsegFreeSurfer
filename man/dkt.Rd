@@ -27,23 +27,29 @@ images and a consistent human cortical labeling protocol.
 }
 \seealso{
 Other ggseg_atlases:
+\code{\link[=amygdala_schematic]{amygdala_schematic()}},
 \code{\link[=brainstem]{brainstem()}},
 \code{\link[=destrieux]{destrieux()}},
 \code{\link[=hcpa]{hcpa()}},
 \code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hippocampus_schematic]{hippocampus_schematic()}},
 \code{\link[=hypothalamus]{hypothalamus()}},
-\code{\link[=thalamus]{thalamus()}}
+\code{\link[=thalamus]{thalamus()}},
+\code{\link[=thalamus_schematic]{thalamus_schematic()}}
 
 Other cortical_atlases:
 \code{\link[=destrieux]{destrieux()}}
 
 Other freesurfer_atlases:
+\code{\link[=amygdala_schematic]{amygdala_schematic()}},
 \code{\link[=brainstem]{brainstem()}},
 \code{\link[=destrieux]{destrieux()}},
 \code{\link[=hcpa]{hcpa()}},
 \code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hippocampus_schematic]{hippocampus_schematic()}},
 \code{\link[=hypothalamus]{hypothalamus()}},
-\code{\link[=thalamus]{thalamus()}}
+\code{\link[=thalamus]{thalamus()}},
+\code{\link[=thalamus_schematic]{thalamus_schematic()}}
 }
 \concept{cortical_atlases}
 \concept{freesurfer_atlases}

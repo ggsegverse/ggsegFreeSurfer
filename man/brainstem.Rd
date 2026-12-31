@@ -29,26 +29,35 @@ brainstem structures in MRI." \emph{NeuroImage}, 113:184-195.
 }
 \seealso{
 Other ggseg_atlases:
+\code{\link[=amygdala_schematic]{amygdala_schematic()}},
 \code{\link[=destrieux]{destrieux()}},
 \code{\link[=dkt]{dkt()}},
 \code{\link[=hcpa]{hcpa()}},
 \code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hippocampus_schematic]{hippocampus_schematic()}},
 \code{\link[=hypothalamus]{hypothalamus()}},
-\code{\link[=thalamus]{thalamus()}}
+\code{\link[=thalamus]{thalamus()}},
+\code{\link[=thalamus_schematic]{thalamus_schematic()}}
 
 Other subcortical_atlases:
+\code{\link[=amygdala_schematic]{amygdala_schematic()}},
 \code{\link[=hcpa]{hcpa()}},
 \code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hippocampus_schematic]{hippocampus_schematic()}},
 \code{\link[=hypothalamus]{hypothalamus()}},
-\code{\link[=thalamus]{thalamus()}}
+\code{\link[=thalamus]{thalamus()}},
+\code{\link[=thalamus_schematic]{thalamus_schematic()}}
 
 Other freesurfer_atlases:
+\code{\link[=amygdala_schematic]{amygdala_schematic()}},
 \code{\link[=destrieux]{destrieux()}},
 \code{\link[=dkt]{dkt()}},
 \code{\link[=hcpa]{hcpa()}},
 \code{\link[=hippoamyg]{hippoamyg()}},
+\code{\link[=hippocampus_schematic]{hippocampus_schematic()}},
 \code{\link[=hypothalamus]{hypothalamus()}},
-\code{\link[=thalamus]{thalamus()}}
+\code{\link[=thalamus]{thalamus()}},
+\code{\link[=thalamus_schematic]{thalamus_schematic()}}
 }
 \concept{freesurfer_atlases}
 \concept{ggseg_atlases}
