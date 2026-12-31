@@ -299,7 +299,7 @@ ha_raw <- create_subcortical_from_volume(
   input_volume = seg_file,
   input_lut = combined_lut,
   atlas_name = "hippoamyg",
-  slabs = views,
+  views = views,
   output_dir = data_raw,
   skip_existing = TRUE,
   cleanup = FALSE
@@ -353,20 +353,7 @@ ha <- ha_raw |>
 # coronal slabs run past the posterior end of the structures, leaving a few
 # views with nothing but surrounding brain. Compute them from core membership
 # so the set stays correct if the slab geometry changes.
-ha_sf <- ggseg.formats::atlas_sf(ha)
-empty_views <- vapply(
-  unique(ha_sf$view),
-  function(v) {
-    rows <- ha_sf[ha_sf$view == v, ]
-    !any(rows$label %in% atlas_labels(ha))
-  },
-  logical(1)
-)
-empty_views <- names(empty_views)[empty_views]
-if (length(empty_views) > 0) {
-  cli::cli_alert_info("Dropping context-only view{?s}: {.val {empty_views}}")
-  ha <- atlas_view_remove(ha, empty_views)
-}
+ha <- atlas_view_remove_empty(ha)
 
 ha <- ha |>
   atlas_view_gather() |>
@@ -390,9 +377,9 @@ ha_2 <-
   atlas_smooth(
     ha,
     smoothness = 1,
-    labels = ggseg.formats::context()
+    pattern = ggseg.formats::context()
   ) |>
-  atlas_simplify(keep = 0.1, labels = ggseg.formats::context())
+  atlas_simplify(keep = 0.1, pattern = ggseg.formats::context())
 plot(ha_2)
 
 cli::cli_alert_success("hippoamyg: {length(atlas_labels(ha))} regions")

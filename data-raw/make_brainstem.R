@@ -193,7 +193,7 @@ bs_raw <- create_subcortical_from_volume(
   input_volume = seg_file,
   input_lut = lut_file,
   atlas_name = "brainstem",
-  slabs = views,
+  views = views,
   output_dir = data_raw,
   skip_existing = TRUE,
   cleanup = FALSE
@@ -240,20 +240,7 @@ bs <- bs_raw |>
   )
 
 # Drop slabs that contain only context (no substructure).
-bs_sf <- ggseg.formats::atlas_sf(bs)
-empty_views <- vapply(
-  unique(bs_sf$view),
-  function(v) {
-    rows <- bs_sf[bs_sf$view == v, ]
-    !any(rows$label %in% atlas_labels(bs))
-  },
-  logical(1)
-)
-empty_views <- names(empty_views)[empty_views]
-if (length(empty_views) > 0) {
-  cli::cli_alert_info("Dropping context-only view{?s}: {.val {empty_views}}")
-  bs <- atlas_view_remove(bs, empty_views)
-}
+bs <- atlas_view_remove_empty(bs)
 
 bs <- bs |>
   atlas_view_gather() |>
@@ -268,9 +255,9 @@ bs <- bs |>
 bs_2 <- atlas_smooth(
   bs,
   smoothness = 1,
-  labels = ggseg.formats::context()
+  pattern = ggseg.formats::context()
 ) |>
-  atlas_simplify(keep = 0.1, labels = ggseg.formats::context())
+  atlas_simplify(keep = 0.1, pattern = ggseg.formats::context())
 plot(bs_2)
 
 cli::cli_alert_success("brainstem: {length(atlas_labels(bs))} regions")

@@ -188,7 +188,7 @@ hyp_raw <- create_subcortical_from_volume(
   input_volume = seg_file,
   input_lut = lut_file,
   atlas_name = "hypothalamus",
-  slabs = views,
+  views = views,
   output_dir = data_raw,
   skip_existing = TRUE,
   cleanup = FALSE
@@ -241,20 +241,7 @@ hyp <- hyp_raw |>
   atlas_region_rename("^[lr] ", "")
 
 # Drop slabs that contain only context (no subunit).
-hyp_sf <- ggseg.formats::atlas_sf(hyp)
-empty_views <- vapply(
-  unique(hyp_sf$view),
-  function(v) {
-    rows <- hyp_sf[hyp_sf$view == v, ]
-    !any(rows$label %in% atlas_labels(hyp))
-  },
-  logical(1)
-)
-empty_views <- names(empty_views)[empty_views]
-if (length(empty_views) > 0) {
-  cli::cli_alert_info("Dropping context-only view{?s}: {.val {empty_views}}")
-  hyp <- atlas_view_remove(hyp, empty_views)
-}
+hyp <- atlas_view_remove_empty(hyp)
 
 hyp <- hyp |>
   atlas_view_gather() |>
@@ -269,9 +256,9 @@ hyp <- hyp |>
 hyp_2 <- atlas_smooth(
   hyp,
   smoothness = 1,
-  labels = ggseg.formats::context()
+  pattern = ggseg.formats::context()
 ) |>
-  atlas_simplify(keep = 0.1, labels = ggseg.formats::context())
+  atlas_simplify(keep = 0.1, pattern = ggseg.formats::context())
 plot(hyp_2)
 
 cli::cli_alert_success("hypothalamus: {length(atlas_labels(hyp))} regions")
