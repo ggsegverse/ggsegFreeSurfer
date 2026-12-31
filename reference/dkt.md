@@ -72,16 +72,16 @@ dkt()
 #> 9  left        lateraloccipital        lh_lateraloccipital
 #> 10 left    lateralorbitofrontal    lh_lateralorbitofrontal
 #>                    display
-#> 1  caudalanteriorcingulate
-#> 2      caudalmiddlefrontal
-#> 3                   cuneus
-#> 4               entorhinal
-#> 5                 fusiform
-#> 6         inferiorparietal
-#> 7         inferiortemporal
-#> 8         isthmuscingulate
-#> 9         lateraloccipital
-#> 10    lateralorbitofrontal
+#> 1  Caudalanteriorcingulate
+#> 2      Caudalmiddlefrontal
+#> 3                   Cuneus
+#> 4               Entorhinal
+#> 5                 Fusiform
+#> 6         Inferiorparietal
+#> 7         Inferiortemporal
+#> 8         Isthmuscingulate
+#> 9         Lateraloccipital
+#> 10    Lateralorbitofrontal
 #> ... with 52 more rows
 plot(dkt())
 ```

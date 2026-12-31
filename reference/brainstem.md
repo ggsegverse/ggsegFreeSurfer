@@ -66,8 +66,8 @@ brainstem()
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
 #>    hemi            region                   label           display
-#> 1  left cerebellum cortex  Left-Cerebellum-Cortex Cerebellum-Cortex
-#> 2 right cerebellum cortex Right-Cerebellum-Cortex Cerebellum-Cortex
+#> 1  left cerebellum cortex  Left-Cerebellum-Cortex Cerebellum Cortex
+#> 2 right cerebellum cortex Right-Cerebellum-Cortex Cerebellum Cortex
 #> 3  <NA>          midbrain                Midbrain          Midbrain
 #> 4  <NA>              pons                    Pons              Pons
 #> 5  <NA>           medulla                 Medulla           Medulla

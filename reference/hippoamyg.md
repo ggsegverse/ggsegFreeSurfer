@@ -75,15 +75,15 @@ hippoamyg()
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
 #>    hemi              region                    label             display
-#> 1  left       parasubiculum       Left-parasubiculum       parasubiculum
+#> 1  left       parasubiculum       Left-parasubiculum       Parasubiculum
 #> 2  left                hata                Left-HATA                HATA
-#> 3  left             fimbria             Left-fimbria             fimbria
-#> 4  left hippocampal fissure Left-hippocampal_fissure hippocampal_fissure
-#> 5  left             hp tail             Left-HP_tail             HP_tail
-#> 6  left   presubiculum head   Left-presubiculum-head   presubiculum-head
-#> 7  left   presubiculum body   Left-presubiculum-body   presubiculum-body
-#> 8  left      subiculum head      Left-subiculum-head      subiculum-head
-#> 9  left      subiculum body      Left-subiculum-body      subiculum-body
-#> 10 left            ca1 head            Left-CA1-head            CA1-head
+#> 3  left             fimbria             Left-fimbria             Fimbria
+#> 4  left hippocampal fissure Left-hippocampal_fissure Hippocampal Fissure
+#> 5  left             hp tail             Left-HP_tail             HP Tail
+#> 6  left   presubiculum head   Left-presubiculum-head   Presubiculum Head
+#> 7  left   presubiculum body   Left-presubiculum-body   Presubiculum Body
+#> 8  left      subiculum head      Left-subiculum-head      Subiculum Head
+#> 9  left      subiculum body      Left-subiculum-body      Subiculum Body
+#> 10 left            ca1 head            Left-CA1-head            CA1 Head
 #> ... with 46 more rows
 ```

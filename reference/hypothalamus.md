@@ -78,14 +78,14 @@ hypothalamus()
 #> 9  right  hypothalamus tubular inferior  R_hypothalamus_tubular_inferior
 #> 10 right  hypothalamus tubular superior  R_hypothalamus_tubular_superior
 #>                           display
-#> 1  hypothalamus_anterior_inferior
-#> 2  hypothalamus_anterior_superior
-#> 3          hypothalamus_posterior
-#> 4   hypothalamus_tubular_inferior
-#> 5   hypothalamus_tubular_superior
-#> 6  hypothalamus_anterior_inferior
-#> 7  hypothalamus_anterior_superior
-#> 8          hypothalamus_posterior
-#> 9   hypothalamus_tubular_inferior
-#> 10  hypothalamus_tubular_superior
+#> 1  Hypothalamus Anterior Inferior
+#> 2  Hypothalamus Anterior Superior
+#> 3          Hypothalamus Posterior
+#> 4   Hypothalamus Tubular Inferior
+#> 5   Hypothalamus Tubular Superior
+#> 6  Hypothalamus Anterior Inferior
+#> 7  Hypothalamus Anterior Superior
+#> 8          Hypothalamus Posterior
+#> 9   Hypothalamus Tubular Inferior
+#> 10  Hypothalamus Tubular Superior
 ```

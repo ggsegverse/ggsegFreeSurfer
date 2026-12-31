@@ -74,7 +74,7 @@ thalamus()
 #> 5  left     ld   Left-LD      LD
 #> 6  left    lgn  Left-LGN     LGN
 #> 7  left     lp   Left-LP      LP
-#> 8  left   l sg Left-L-Sg    L-Sg
+#> 8  left     sg Left-L-Sg    L Sg
 #> 9  left    mdl  Left-MDl     MDl
 #> 10 left    mdm  Left-MDm     MDm
 #> ... with 42 more rows

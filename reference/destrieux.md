@@ -70,16 +70,16 @@ destrieux()
 #> 9  left     g cingul post dorsal     lh_G_cingul-Post-dorsal
 #> 10 left    g cingul post ventral    lh_G_cingul-Post-ventral
 #>                     display
-#> 1      G_and_S_frontomargin
-#> 2     G_and_S_occipital_inf
-#> 3       G_and_S_paracentral
-#> 4        G_and_S_subcentral
-#> 5  G_and_S_transv_frontopol
-#> 6        G_and_S_cingul-Ant
-#> 7    G_and_S_cingul-Mid-Ant
-#> 8   G_and_S_cingul-Mid-Post
-#> 9      G_cingul-Post-dorsal
-#> 10    G_cingul-Post-ventral
+#> 1      G and S Frontomargin
+#> 2     G and S Occipital Inf
+#> 3       G and S Paracentral
+#> 4        G and S Subcentral
+#> 5  G and S Transv Frontopol
+#> 6        G and S Cingul Ant
+#> 7    G and S Cingul Mid Ant
+#> 8   G and S Cingul Mid Post
+#> 9      G Cingul Post Dorsal
+#> 10    G Cingul Post Ventral
 #> ... with 138 more rows
 plot(destrieux())
 ```

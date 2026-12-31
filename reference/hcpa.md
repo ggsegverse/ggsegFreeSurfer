@@ -59,8 +59,8 @@ hcpa()
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
 #>    hemi           region                  label          display
-#> 1  left  hippocampus ant   Left-Hippocampus-ant  Hippocampus-ant
-#> 2  left hippocampus post  Left-Hippocampus-post Hippocampus-post
-#> 3 right  hippocampus ant  Right-Hippocampus-ant  Hippocampus-ant
-#> 4 right hippocampus post Right-Hippocampus-post Hippocampus-post
+#> 1  left  hippocampus ant   Left-Hippocampus-ant  Hippocampus Ant
+#> 2  left hippocampus post  Left-Hippocampus-post Hippocampus Post
+#> 3 right  hippocampus ant  Right-Hippocampus-ant  Hippocampus Ant
+#> 4 right hippocampus post Right-Hippocampus-post Hippocampus Post
 ```
