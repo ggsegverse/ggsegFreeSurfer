@@ -120,7 +120,7 @@ for (nm in schematic_names) {
     it("draws every labelled region once per hemisphere", {
       core <- ggseg.formats::atlas_core(atlas)
       expect_setequal(ggseg.formats::atlas_undrawn(atlas), character())
-      expect_equal(
+      expect_identical(
         sum(core$hemi == "left"),
         sum(core$hemi == "right")
       )
